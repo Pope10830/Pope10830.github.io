@@ -1,1 +1,282 @@
-<!DOCTYPE html><html><head><title>Advent Calendar</title><meta charset=utf-8><meta name=description content="Christmas Advent Calendar"><meta name=format-detection content="telephone=no"><meta name=msapplication-tap-highlight content=no><meta name=viewport content="user-scalable=no,initial-scale=1,maximum-scale=1,minimum-scale=1,width=device-width"><link rel=icon type=image/png sizes=128x128 href=icons/favicon-128x128.png><link rel=icon type=image/png sizes=96x96 href=icons/favicon-96x96.png><link rel=icon type=image/png sizes=32x32 href=icons/favicon-32x32.png><link rel=icon type=image/png sizes=16x16 href=icons/favicon-16x16.png><link rel=icon type=image/ico href=favicon.ico><script defer src=js/vendor.56003035.js></script><script defer src=js/app.81b1343e.js></script><link href=css/vendor.7cca86b0.css rel=stylesheet><link href=css/app.31d6cfe0.css rel=stylesheet></head><body><div id=q-app></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Advent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#14532d">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Christmas Movie Adventure</title>
+<style>
+:root{--bg:#fbf5e9;--fg:#1f2a1f;--card:#fff;--red:#b91c1c;--green:#166534;--gold:#d4a017;--muted:#6b7a6b;--line:#e6dcc3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f2a1a;--fg:#f6efe0;--card:#173823;--red:#c62828;--green:#1f7a43;--gold:#f2c94c;--muted:#9db5a3;--line:#2a5a3a}}
+:root[data-theme="dark"]{--bg:#0f2a1a;--fg:#f6efe0;--card:#173823;--red:#c62828;--green:#1f7a43;--gold:#f2c94c;--muted:#9db5a3;--line:#2a5a3a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Georgia,"Times New Roman",serif;min-height:100vh}
+.wrap{max-width:480px;margin:0 auto;padding:16px}
+header{text-align:center;margin-bottom:12px}
+h1{font-size:26px;margin:8px 0 4px}
+.sub{color:var(--muted);font-size:14px;font-family:system-ui,sans-serif}
+.bar{height:8px;background:var(--line);border-radius:4px;margin:12px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.door{aspect-ratio:2/3;border:0;border-radius:12px;color:#fff;font:700 26px Georgia,serif;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.25);padding:0}
+.door.r{background:var(--red)}.door.g{background:var(--green)}
+.door.open{border:2px solid var(--gold);box-shadow:none}
+.nb{position:absolute;top:3px;left:3px;z-index:2;background:rgba(0,0,0,.65);color:#fff;font:700 11px system-ui,sans-serif;border-radius:8px;padding:1px 6px}
+.cap{position:absolute;left:0;right:0;bottom:0;z-index:2;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;font:600 10px/1.15 system-ui,sans-serif;padding:14px 4px 4px;text-align:center}
+.cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph{display:flex;align-items:center;justify-content:center;padding:6px;text-align:center;color:#fff;font:700 11px/1.2 Georgia,serif}
+.btn{font:600 15px system-ui,sans-serif;border:0;border-radius:10px;padding:10px 16px;background:var(--green);color:#fff;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--fg);border:1px solid var(--line)}
+.btn.danger{background:var(--red)}.btn.sm{padding:7px 10px;font-size:13px}
+.row{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:24px;z-index:5}
+.pop{background:var(--card);border:3px solid var(--gold);border-radius:20px;padding:22px;text-align:center;width:100%;max-width:340px}
+.poster{position:relative;width:62%;aspect-ratio:2/3;margin:0 auto 14px;border-radius:10px;overflow:hidden}
+.poster .ph{font-size:20px}
+.pop h2{font-size:24px;margin:0 0 16px;line-height:1.2}
+.erow{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.erow .top{display:flex;align-items:center;gap:8px}
+.erow b{width:24px;text-align:right;color:var(--muted);font:14px system-ui,sans-serif}
+.erow input[type=text]{flex:1;min-width:0;font:16px system-ui,sans-serif;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.erow .bot{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap;font:13px system-ui,sans-serif;color:var(--muted)}
+.thumb{width:28px;height:42px;object-fit:cover;border-radius:4px}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+var h = React.createElement, useState = React.useState, useEffect = React.useEffect, useRef = React.useRef;
+var LK = "adv_state_v3";
+var DEF = [["Elf"],["Home Alone"],["Home Alone 2: Lost in New York",1],["The Polar Express"],["It’s a Wonderful Life"],["A Christmas Story"],["National Lampoon’s Christmas Vacation"],["Love Actually"],["How the Grinch Stole Christmas"],["Miracle on 34th Street"],["White Christmas"],["Klaus"],["The Santa Clause"],["The Santa Clause 2",1],["Arthur Christmas"],["The Muppet Christmas Carol"],["Die Hard"],["Jingle All the Way"],["The Holiday"],["The Nightmare Before Christmas"],["A Charlie Brown Christmas"],["Rudolph the Red-Nosed Reindeer"],["Scrooged"],["The Bishop’s Wife"]].map(function(d, i){ return {id:"d" + i, title:d[0], seq:!!d[1], cover:"", tried:false}; });
+
+function shuffle(items){
+  var g = [];
+  items.forEach(function(it, i){ if (it.seq && i > 0 && g.length) g[g.length - 1].push(it.id); else g.push([it.id]); });
+  for (var i = g.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = g[i]; g[i] = g[j]; g[j] = t; }
+  return [].concat.apply([], g);
+}
+function fresh(){ return {items:DEF, order:shuffle(DEF), opened:[], v:4}; }
+function loadLocal(){ try { var v = JSON.parse(localStorage.getItem(LK)); if (v && v.items && v.order) { if (v.v !== 4) { v.v = 4; v.items = v.items.map(function(it){ return it.cover ? it : Object.assign({}, it, {tried:false}); }); } return v; } } catch(e){} return null; }
+function saveLocal(s){ try { localStorage.setItem(LK, JSON.stringify(s)); } catch(e){} }
+
+function itunesPoster(title, country){
+  return new Promise(function(res){
+    var cb = "jp" + Math.random().toString(36).slice(2), s = document.createElement("script"), done = false;
+    function fin(v){ if (done) return; done = true; try { delete window[cb]; s.remove(); } catch(e){} res(v); }
+    var norm = function(x){ return (x || "").toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, ""); };
+    window[cb] = function(d){
+      try {
+        var r = (d.results || []).filter(function(x){ return x.artworkUrl100; }), t = norm(title);
+        var m = r.filter(function(x){ return norm(x.trackName) === t; })[0] || r.filter(function(x){ return norm(x.trackName).indexOf(t) >= 0; })[0] || r[0];
+        fin(m ? m.artworkUrl100.replace("100x100bb", "300x450bb") : "");
+      } catch(e){ fin(null); }
+    };
+    s.onerror = function(){ fin(null); };
+    setTimeout(function(){ fin(null); }, 10000);
+    s.src = "https://itunes.apple.com/search?media=movie&entity=movie&limit=5&term=" + encodeURIComponent(title) + (country ? "&country=" + country : "") + "&callback=" + cb;
+    document.head.appendChild(s);
+  });
+}
+function normT(x){ return (x || "").toLowerCase().replace(/^the /, "").replace(/[^a-z0-9]/g, ""); }
+function variants(t){
+  var v = [t], add = function(x){ if (x && v.indexOf(x) < 0) v.push(x); };
+  add(t.replace(/’/g, "'")); add(t.split(":")[0].trim()); add(t.replace(/^national lampoon['’]s\s+/i, ""));
+  return v;
+}
+function wikiQ(q, match){
+  var url = "https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=6&gsrsearch=" + encodeURIComponent(q) + "&prop=pageimages&piprop=thumbnail&pithumbsize=300";
+  return fetch(url).then(function(r){ return r.json(); }).then(function(d){
+    var pg = d.query && d.query.pages ? Object.keys(d.query.pages).map(function(k){ return d.query.pages[k]; }) : [];
+    pg = pg.filter(function(x){ return x.thumbnail; }).sort(function(a, b){ return a.index - b.index; });
+    var t = normT(match);
+    var m = pg.filter(function(x){ return normT(x.title.replace(/\s*\(.*\)$/, "")) === t; })[0] || pg.filter(function(x){ return normT(x.title).indexOf(t) >= 0; })[0];
+    return m ? m.thumbnail.source : "";
+  }).catch(function(){ return null; });
+}
+async function wikiPoster(title){
+  var ok = false, vs = variants(title), sf = [" film", " Christmas film", " television special"];
+  for (var i = 0; i < vs.length; i++) for (var j = 0; j < sf.length; j++) {
+    var r = await wikiQ(vs[i] + sf[j], vs[i]); if (r) return r; if (r !== null) ok = true;
+  }
+  return ok ? "" : null;
+}
+function wikidataPoster(title){
+  var api = "https://www.wikidata.org/w/api.php?format=json&origin=*";
+  return fetch(api + "&action=wbsearchentities&language=en&type=item&limit=6&search=" + encodeURIComponent(title)).then(function(r){ return r.json(); }).then(function(d){
+    var ids = (d.search || []).map(function(x){ return x.id; }); if (!ids.length) return "";
+    return fetch(api + "&action=wbgetentities&props=claims&ids=" + ids.join("|")).then(function(r){ return r.json(); }).then(function(e){
+      for (var i = 0; i < ids.length; i++) {
+        var c = e.entities && e.entities[ids[i]] && e.entities[ids[i]].claims;
+        if (c && c.P3383 && c.P3383[0] && c.P3383[0].mainsnak.datavalue) return "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(c.P3383[0].mainsnak.datavalue.value) + "?width=300";
+      }
+      return "";
+    });
+  }).catch(function(){ return null; });
+}
+function tvmazePoster(title){
+  return fetch("https://api.tvmaze.com/search/shows?q=" + encodeURIComponent(title)).then(function(r){ return r.json(); }).then(function(a){
+    var t = normT(title), ok = a.filter(function(x){ return x.show.image; });
+    var m = ok.filter(function(x){ return normT(x.show.name) === t; })[0] || ok.filter(function(x){ return normT(x.show.name).indexOf(t) >= 0; })[0];
+    return m ? m.show.image.medium.replace(/^http:/, "https:") : "";
+  }).catch(function(){ return null; });
+}
+async function tmdbPoster(title){
+  var key = ""; try { key = localStorage.getItem("adv_tmdb") || ""; } catch(e){}
+  if (!key) return undefined;
+  var opt = key.length > 40 ? {headers:{Authorization:"Bearer " + key}} : {}, q = key.length > 40 ? "" : "&api_key=" + key;
+  try {
+    for (var k = 0; k < 2; k++) {
+      var r = await fetch("https://api.themoviedb.org/3/search/" + (k ? "tv" : "movie") + "?query=" + encodeURIComponent(title) + q, opt);
+      if (!r.ok) return null;
+      var d = await r.json(), m = (d.results || []).filter(function(x){ return x.poster_path; })[0];
+      if (m) return "https://image.tmdb.org/t/p/w342" + m.poster_path;
+    }
+    return "";
+  } catch(e){ return null; }
+}
+async function findPoster(title){
+  var srcs = [tmdbPoster, wikiPoster, wikidataPoster, tvmazePoster, function(t){ return itunesPoster(t, "us"); }, function(t){ return itunesPoster(t, "gb"); }], ok = false;
+  for (var i = 0; i < srcs.length; i++) {
+    var r = await srcs[i](title);
+    if (r === undefined) continue;
+    if (r) return r;
+    if (r !== null) ok = true;
+  }
+  return ok ? "" : null;
+}
+function resize(file){
+  return new Promise(function(res, rej){
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function(){
+      var W = 300, H = 450, c = document.createElement("canvas"); c.width = W; c.height = H;
+      var r = Math.max(W / img.width, H / img.height), w = img.width * r, hh = img.height * r;
+      c.getContext("2d").drawImage(img, (W - w) / 2, (H - hh) / 2, w, hh);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL("image/jpeg", 0.8));
+    };
+    img.onerror = rej; img.src = url;
+  });
+}
+
+function Cover(p){
+  var it = p.item, _e = useState(false), err = _e[0], setErr = _e[1];
+  if (it.cover && !err) return h("img", {src:it.cover, alt:it.title, className:"cv", onError:function(){ setErr(true); }});
+  var hue = 0; for (var i = 0; i < it.title.length; i++) hue = (hue * 31 + it.title.charCodeAt(i)) % 360;
+  return h("div", {className:"cv ph", style:{background:"linear-gradient(160deg,hsl(" + hue + ",55%,38%),hsl(" + ((hue + 40) % 360) + ",60%,22%))"}}, h("span", null, it.title));
+}
+
+function App(){
+  var _s = useState(function(){ return loadLocal() || fresh(); }), st = _s[0], setSt = _s[1];
+  var _a = useState(null), active = _a[0], setActive = _a[1];
+  var _e = useState(false), edit = _e[0], setEdit = _e[1];
+  var _r = useState(""), confirm = _r[0], setConfirm = _r[1];
+  useEffect(function(){ saveLocal(st); }, [st]);
+
+  var stRef = useRef(st), runRef = useRef(0); stRef.current = st;
+  function update(fn){ setSt(function(p){ var n = fn(p); n.v = 4; return n; }); }
+  function setItem(id, patch){ update(function(p){ return {items:p.items.map(function(it){ return it.id === id ? Object.assign({}, it, patch) : it; }), order:p.order, opened:p.opened}; }); }
+
+  var _k = useState(function(){ try { return localStorage.getItem("adv_tmdb") || ""; } catch(e){ return ""; } }), tmdb = _k[0], setTmdb = _k[1];
+  var _p = useState(""), pstat = _p[0], setPstat = _p[1];
+  async function runPosters(force){
+    var id = ++runRef.current;
+    var todo = stRef.current.items.filter(function(it){ return !it.cover && (force || !it.tried) && it.title.trim(); });
+    if (!todo.length) { if (force) setPstat("Every movie already has a poster."); return; }
+    var found = 0;
+    for (var k = 0; k < todo.length; k++) {
+      if (runRef.current !== id) return;
+      setPstat("Finding posters… " + (k + 1) + "/" + todo.length);
+      var u = await findPoster(todo[k].title);
+      if (runRef.current !== id) return;
+      if (u === null) { setPstat("Couldn’t reach the poster service. Check your connection and tap Find all posters."); return; }
+      if (u) found++;
+      setItem(todo[k].id, {cover:u, tried:true});
+      await new Promise(function(r){ setTimeout(r, 400); });
+    }
+    setPstat(found + " of " + todo.length + " posters found" + (found < todo.length ? ". Use Edit → Upload cover for the rest." : "."));
+  }
+  useEffect(function(){ if (!edit) runPosters(false); return function(){ runRef.current++; }; }, [edit, st.items.length]);
+
+  var byId = {}; st.items.forEach(function(it){ byId[it.id] = it; });
+  function doShuffle(){
+    update(function(p){ var items = p.items.filter(function(it){ return it.title.trim(); }); return {items:items, order:shuffle(items), opened:[]}; });
+  }
+  function ask(key, fn){ if (confirm === key) { setConfirm(""); fn(); } else { setConfirm(key); setTimeout(function(){ setConfirm(""); }, 3000); } }
+  function toggle(id){
+    if (st.opened.indexOf(id) >= 0) update(function(p){ return {items:p.items, order:p.order, opened:p.opened.filter(function(x){ return x !== id; })}; });
+    else { update(function(p){ return {items:p.items, order:p.order, opened:p.opened.concat([id])}; }); setActive(id); }
+  }
+  function done(){
+    var a = st.order.slice().sort().join(), b = st.items.map(function(i){ return i.id; }).sort().join();
+    if (a !== b || st.items.some(function(i){ return !i.title.trim(); })) doShuffle();
+    setEdit(false);
+  }
+  async function onFile(id, file){ if (!file) return; try { setItem(id, {cover:await resize(file), tried:true}); } catch(e){} }
+  function refetch(it){ if (!it.title.trim()) return; setPstat("Searching…"); findPoster(it.title).then(function(u){ if (u === null) { setPstat("Couldn’t reach the poster service."); return; } setPstat(u ? "" : "No poster found for “" + it.title + "”."); setItem(it.id, {cover:u, tried:true}); }); }
+
+  var total = st.order.length, pct = total ? Math.round(st.opened.length / total * 100) : 0;
+  var header = h("header", null, h("div", {style:{fontSize:34}}, "🎄"), h("h1", null, "Christmas Movie Adventure"),
+    h("div", {className:"sub"}, st.opened.length + " of " + total + " doors opened"),
+    h("div", {className:"bar"}, h("i", {style:{width:pct + "%"}})), pstat ? h("div", {className:"sub"}, pstat) : null);
+
+  var body;
+  if (edit) {
+    body = h("div", null,
+      h("p", {className:"sub", style:{textAlign:"center"}}, "Add or edit movies. Tick “sequel” to keep a film right after the one above it. Posters are found automatically after you tap Done; doors are shuffled then too."),
+      h("div", {className:"erow"}, h("div", {className:"sub", style:{marginBottom:6}}, "Optional: paste a free TMDB API key (themoviedb.org → Settings → API) for the most accurate posters."),
+        h("input", {type:"text", style:{width:"100%", font:"16px system-ui,sans-serif", padding:9, borderRadius:8, border:"1px solid var(--line)", background:"var(--bg)", color:"var(--fg)"}, value:tmdb, placeholder:"TMDB key (optional)", onChange:function(e){ setTmdb(e.target.value.trim()); try { localStorage.setItem("adv_tmdb", e.target.value.trim()); } catch(x){} }})),
+      st.items.map(function(it, i){
+        return h("div", {className:"erow", key:it.id},
+          h("div", {className:"top"}, h("b", null, i + 1),
+            h("input", {type:"text", value:it.title, placeholder:"Movie title", onChange:function(e){ setItem(it.id, {title:e.target.value, tried:false}); }}),
+            h("button", {className:"btn alt sm", "aria-label":"Delete", onClick:function(){ update(function(p){ return {items:p.items.filter(function(x){ return x.id !== it.id; }), order:p.order.filter(function(x){ return x !== it.id; }), opened:p.opened}; }); }}, "✕")),
+          h("div", {className:"bot"},
+            it.cover ? h("img", {className:"thumb", src:it.cover, alt:""}) : null,
+            h("button", {className:"btn alt sm", onClick:function(){ refetch(it); }}, "Find poster"),
+            h("label", {className:"btn alt sm"}, "Upload cover", h("input", {type:"file", accept:"image/*", style:{display:"none"}, onChange:function(e){ onFile(it.id, e.target.files[0]); }})),
+            i > 0 ? h("label", null, h("input", {type:"checkbox", checked:it.seq, onChange:function(e){ setItem(it.id, {seq:e.target.checked}); }}), " Sequel of the one above") : null));
+      }),
+      h("div", {className:"row"},
+        h("button", {className:"btn alt", onClick:function(){ update(function(p){ return {items:p.items.concat([{id:"n" + Date.now().toString(36), title:"", seq:false, cover:"", tried:false}]), order:p.order, opened:p.opened}; }); }}, "+ Add movie"),
+        h("button", {className:"btn alt", onClick:function(){ runPosters(true); }}, "Find all posters"),
+        h("button", {className:"btn alt", onClick:function(){ ask("sh", doShuffle); }}, confirm === "sh" ? "Tap again (closes doors)" : "Shuffle again"),
+        h("button", {className:"btn", onClick:done}, "Done")));
+  } else {
+    body = h("div", null,
+      h("div", {className:"grid"}, st.order.map(function(id, i){
+        var it = byId[id]; if (!it) return null;
+        var isOpen = st.opened.indexOf(id) >= 0;
+        return h("button", {key:id, className:"door " + (isOpen ? "open" : (i % 2 ? "g" : "r")), onClick:function(){ toggle(id); }, "aria-label":"Door " + (i + 1)},
+          isOpen ? h(Cover, {item:it}) : null,
+          isOpen ? h("span", {className:"nb"}, i + 1) : i + 1,
+          isOpen && it.cover ? h("div", {className:"cap"}, it.title) : null);
+      })),
+      h("div", {className:"row"},
+        h("button", {className:"btn alt", onClick:function(){ setEdit(true); }}, "Edit movies"),
+        h("button", {className:"btn alt", onClick:function(){ runPosters(true); }}, "Find all posters"),
+        h("button", {className:"btn " + (confirm === "cl" ? "danger" : "alt"), onClick:function(){ ask("cl", function(){ update(function(p){ return {items:p.items, order:p.order, opened:[]}; }); }); }}, confirm === "cl" ? "Tap again to close all" : "Close all doors")));
+  }
+
+  var ai = active && byId[active];
+  var modal = !ai ? null : h("div", {className:"modal", onClick:function(){ setActive(null); }},
+    h("div", {className:"pop", onClick:function(e){ e.stopPropagation(); }},
+      h("div", {className:"poster"}, h(Cover, {item:ai})),
+      h("h2", null, ai.title),
+      h("button", {className:"btn", onClick:function(){ setActive(null); }}, "Close")));
+
+  return h("div", {className:"wrap"}, header, body, modal);
+}
+ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+</script>
+</body>
+</html>
